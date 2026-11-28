@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <title>GRG 76</title>
+  <defs>
+    <path id="g" d="M0 0h4v1H1v3h2V3H2V2h2v3H0z"/>
+  </defs>
+  <rect width="16" height="16" rx="2" fill="#181818"/>
+  <g fill="#fafafa">
+    <!-- GRG -->
+    <use href="#g" x="1" y="2"/>
+    <path transform="translate(6 2)" d="M0 0h3v1H1v1h2v1H1v2H0z M3 1h1v1H3z M2 3h1v1H2z M3 4h1v1H3z"/>
+    <use href="#g" x="11" y="2"/>
+    <!-- 76 -->
+    <path transform="translate(4 9)" d="M0 0h4v2H3V1H0z M2 2h1v2H2z M1 4h1v1H1z"/>
+    <path transform="translate(9 9)" d="M0 0h4v1H1v1h2v1H1v1h2v1H0z M3 3h1v1H3z"/>
+  </g>
+</svg>
