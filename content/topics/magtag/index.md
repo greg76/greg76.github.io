@@ -9,6 +9,8 @@ motivation = "Do I need a raincoat? Which train can we catch? Is a washing machi
 
 I'd had an [Adafruit MagTag](https://learn.adafruit.com/adafruit-magtag) lying around for a long time. When the family kept asking what to wear for the weather, which train to catch to Lausanne, and whether a washing machine was available in our apartment building, I knew I had a little project on my hands.
 
+![Adafruit MagTag - an ESP32 driven e-ink display on magnets](adafruit-magtag.jpg)
+
 ## What I have learned
 
 The first version of the train screen showed the expected departure time beside the delay (as per the API response). Reading 08:32 +5′, I could easily add the five minutes twice and get us out the door late. I switched to showing the scheduled time alongside the delay. Now 08:27 +5′ tells me the 08:27 train is expected at 08:32. I also kept cancelled trains visible. If our usual train is cancelled, that’s the first thing I want to know.
@@ -17,12 +19,7 @@ One thing my family already checked in the SBB app was how crowded a train was l
 
 For the weather screen, I tried a few layouts. Six hours fit comfortably on the display. Beyond that, the temperature and rainfall figures became hard to read. I kept that window the same size throughout the day. If the forecast stopped at midnight, we'd have six hours to scan in the afternoon and only one late in the evening. At 22:00, the screen carries on into tomorrow. With the same six hours laid out each time, we know where to look for rain coming later and how far ahead we're looking.
 
-<figure class="magtag-weather">
-  <span class="magtag-weather-image">
-    <img src="magtag-hourly-weather.png" width="296" height="128" alt="Six hourly columns show weather conditions, temperature, and rainfall.">
-  </span>
-  <figcaption>Bussigny hourly weather · 22:00–03:00</figcaption>
-</figure>
+![Bussigny hourly weather · 20:00–01:00](magtag-hourly-weather.png)
 
 I started with a generic formula for estimating battery percentage from voltage. After a few days, I noticed the percentage dropped sharply and then spent a long time near the bottom. I plotted the voltage readings the MagTag had logged and used its discharge curve to refine the estimate.
 

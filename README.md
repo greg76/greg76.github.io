@@ -27,6 +27,8 @@ Set the top-level `date` to the project creation date. The homepage lists projec
 
 Put the image in `static/images/`. To link straight to a repository instead of the topic page, add `external_url = "https://github.com/username/repository"` under `[extra]`. The two example topics can be edited or removed.
 
+For an image in the article itself, put `![Caption](photo.jpg)` in its own paragraph. For a topic with an `index.md`, place `photo.jpg` next to it. The alt text also appears as a caption beneath the framed image, and the image fits within the text column.
+
 ## Diagrams
 
 Use a fenced `mermaid` code block in a topic page to render a diagram:

@@ -15,7 +15,11 @@
   <main class="page-main">
     <h1>{{ page.title }}</h1>
     <article class="page-content">
-      {{ page.content | safe }}
+      {# Zola renders a standalone Markdown image as a paragraph containing one img. #}
+      {{ page.content | regex_replace(
+        pattern=`(?m)^<p>(<img(?: [a-zA-Z0-9_:-]+="[^"]*")* alt="([^"]*)"(?: [a-zA-Z0-9_:-]+="[^"]*")* */?>)</p>$`,
+        rep=`<figure class="article-image">$1<figcaption>$2</figcaption></figure>`
+      ) | safe }}
     </article>
   </main>
   <footer>
