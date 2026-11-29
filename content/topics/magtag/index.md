@@ -9,7 +9,7 @@ motivation = "Do I need a raincoat? Which train can we catch? Is a washing machi
 
 I'd had an [Adafruit MagTag](https://learn.adafruit.com/adafruit-magtag) lying around for a long time. When the family kept asking what to wear for the weather, which train to catch to Lausanne, and whether a washing machine was available in our apartment building, I knew I had a little project on my hands.
 
-![Adafruit MagTag - an ESP32 driven e-ink display on magnets](adafruit-magtag.jpg)
+![Adafruit MagTag - an ESP32 driven e-ink display on magnets](magtag-weather.jpg)
 
 ## What I have learned
 
