@@ -3,41 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ section.title }} · Projects</title>
+  <title>{{ section.title }} · {{ section.extra.role }}</title>
+  <meta name="description" content="{{ section.content | striptags | trim }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="{{ get_url(path='home.css') }}">
   <link rel="icon" href="{{ get_url(path='favicon.ico') }}" sizes="16x16 32x32">
   <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}" sizes="any">
 </head>
 <body>
   <header>
-    <div class="identity">
-      <h1>{{ section.title }}</h1>
-      <p class="role">{{ section.extra.role }}</p>
+    <nav class="masthead" aria-label="Main">
+      <span class="mark" aria-hidden="true">GD</span>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      {% for link in config.extra.links %}
+      {% if link.header %}
+      <a class="profile" href="{{ link.url }}">{{ link.title }}<span class="arrow" aria-hidden="true"></span></a>
+      {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="intro">
+      <div class="identity">
+        <h1>{{ section.title }}</h1>
+        <p class="role">{{ section.extra.role }}</p>
+      </div>
+      <svg class="orbit" viewBox="-149 -123 298 246" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7">
+        <g transform="rotate(-25) scale(1 .68)">
+          {% for angle in range(end=360, step_by=8) %}
+          <ellipse rx="91" ry="38" transform="rotate({{ angle }}) translate(80 0) rotate(65)"/>
+          {% endfor %}
+        </g>
+      </svg>
+      {{ section.content | safe }}
     </div>
-    {{ section.content | safe }}
   </header>
-  <main>
-    <h2>Personal projects</h2>
+  <main id="projects">
     {% set topics = get_section(path="topics/_index.md") %}
+    {% set project_count = 0 %}
+    {% for topic in topics.pages %}
+      {% if topic.extra.show_on_home | default(value=true) %}
+        {% set_global project_count = project_count + 1 %}
+      {% endif %}
+    {% endfor %}
+    <h2 class="project-heading">Personal projects<sup>{% if project_count < 10 %}0{% endif %}{{ project_count }}</sup></h2>
     <ul class="projects">
       {% for topic in topics.pages %}
       {% if topic.extra.show_on_home | default(value=true) %}
       <li>
         <a class="project" href="{{ topic.extra.external_url | default(value=topic.permalink) }}">
           <span class="project-image"><img src="{{ get_url(path=topic.extra.image) }}" alt=""></span>
-          <span class="project-caption">
-            <h3>{{ topic.title }}</h3>
-            <span class="project-motivation">{{ topic.extra.motivation }}</span>
-          </span>
+          <h3>{{ topic.title }}</h3>
+          <span class="project-motivation">{{ topic.extra.motivation }}</span>
+          <span class="arrow{% if not topic.extra.external_url %} internal{% endif %}" aria-hidden="true"></span>
         </a>
       </li>
       {% endif %}
       {% endfor %}
     </ul>
-    <section class="experience" aria-labelledby="experience-heading">
+    <section class="experience" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Previously at</h2>
       <ul class="employers">
         <li><img class="employer-logo-small nexthink-logo" src="{{ get_url(path='images/employers/nexthink.svg') }}" alt="Nexthink"></li>
